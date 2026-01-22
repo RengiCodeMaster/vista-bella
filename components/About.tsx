@@ -5,6 +5,14 @@ import {
 } from 'lucide-react';
 
 const About: React.FC = () => {
+  const [scrollY, setScrollY] = React.useState(0);
+
+  React.useEffect(() => {
+    const handleScroll = () => setScrollY(window.scrollY);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   // Colores extraídos del HTML proporcionado
   const colors = {
     primary: '#1b983a',
@@ -14,36 +22,63 @@ const About: React.FC = () => {
   };
 
   return (
-    <div className="w-full bg-[#fbfaf9] text-[#0f1a12] font-sans pb-20 pt-24">
+    <div className="w-full bg-[#fbfaf9] text-[#0f1a12] font-sans">
       
-      {/* Hero Section */}
-      <section className="relative px-4 md:px-6 py-8 md:py-12 max-w-[1200px] mx-auto w-full">
-        <div className="relative overflow-hidden rounded-3xl min-h-[520px] flex items-center justify-center p-8 md:p-16 shadow-2xl">
-          {/* Background Image & Gradient */}
-          <div 
-            className="absolute inset-0 bg-cover bg-center transition-transform duration-700 hover:scale-105" 
-            style={{
-              backgroundImage: `linear-gradient(rgba(15, 26, 18, 0.45) 0%, rgba(15, 26, 18, 0.75) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuDpgmSRoKf12iveu2kiGWQS6qDIjeB_QKrP-YlQ4zxbrAxjYk43YF3v1DbvHo5I2zzOrkGXy_racBp7ClxdEyAyaZrfQ9pD5T9Hm9UbtcxWVgvaam8weB6wZNqQB0dOm_P5z6E7vZSS0aU624clpns6rvMWTlSgmM2qcIy5Hj898krb8WWukJ3iA_vtV9bo8NwiiLPHRhQpAd8WPepMo8Wybb1kUd3t9fUpKBaSXrWIJTR5ov9kfL-Ze4imykRSJwgPsDhUKjj6Y69K")`
-            }}
-          ></div>
+      {/* Hero Section - Full Screen Background */}
+      <section className="w-full relative bg-white z-0">
+        <div className="relative w-full h-screen min-h-[700px] rounded-b-[3rem] overflow-hidden shadow-2xl">
           
-          <div className="relative z-10 text-center max-w-3xl animate-fade-in-up">
-            <span className="inline-block px-4 py-1.5 mb-6 rounded-full bg-[#1b983a]/20 backdrop-blur-sm text-[#4ade80] font-bold text-xs uppercase tracking-widest border border-[#1b983a]/30">
-                Nuestra Identidad
-            </span>
-            <h1 className="text-white text-4xl md:text-6xl lg:text-7xl font-black leading-[1.1] mb-6 tracking-tight drop-shadow-lg">
-                Comprometidos con tu sueño en la selva
-            </h1>
-            <p className="text-white/90 text-lg md:text-xl font-medium max-w-2xl mx-auto leading-relaxed mb-10 text-shadow-sm">
-                Construyendo el futuro de Tingo María con respeto absoluto a la naturaleza, transparencia y seguridad jurídica.
-            </p>
-            <div className="flex flex-col sm:flex-row justify-center gap-4">
-              <button className="bg-[#1b983a] text-white px-8 py-4 rounded-xl font-bold text-base hover:bg-[#15803d] hover:shadow-xl hover:shadow-[#1b983a]/30 transition-all transform hover:-translate-y-1">
-                  Nuestra Historia
-              </button>
-              <button className="bg-white/10 backdrop-blur-md text-white border border-white/20 px-8 py-4 rounded-xl font-bold text-base hover:bg-white/20 transition-all flex items-center justify-center gap-2">
-                  <MessageCircle size={20} /> Contactar Asesor
-              </button>
+          {/* Background Image */}
+          <div 
+            className="absolute inset-0 z-0 will-change-transform"
+            style={{
+              transform: `translateY(${scrollY * 0.3}px)`,
+              opacity: Math.max(0.7, 1 - scrollY / 1000)
+            }}
+          >
+            <img 
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpgmSRoKf12iveu2kiGWQS6qDIjeB_QKrP-YlQ4zxbrAxjYk43YF3v1DbvHo5I2zzOrkGXy_racBp7ClxdEyAyaZrfQ9pD5T9Hm9UbtcxWVgvaam8weB6wZNqQB0dOm_P5z6E7vZSS0aU624clpns6rvMWTlSgmM2qcIy5Hj898krb8WWukJ3iA_vtV9bo8NwiiLPHRhQpAd8WPepMo8Wybb1kUd3t9fUpKBaSXrWIJTR5ov9kfL-Ze4imykRSJwgPsDhUKjj6Y69K"
+              alt="Selva de Tingo María" 
+              className="w-full h-full object-cover scale-110" 
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/30 to-transparent"></div>
+            <div className="absolute bottom-0 left-0 w-full h-40 bg-gradient-to-t from-black/50 to-transparent opacity-80"></div>
+          </div>
+
+          {/* Content */}
+          <div className="container mx-auto px-6 h-full flex flex-col justify-center pt-20 relative z-10">
+            <div 
+              className="w-full text-white flex flex-col items-center text-center"
+              style={{
+                transform: `translateY(${-scrollY * 0.15}px)`,
+                opacity: Math.max(0, 1 - scrollY / 600)
+              }}
+            >
+              
+              {/* Tag */}
+              <span className="inline-block px-4 py-1.5 mb-6 rounded-full bg-[#1b983a]/20 backdrop-blur-sm text-[#4ade80] font-bold text-xs uppercase tracking-widest border border-[#1b983a]/30 animate-[fadeInDown_0.8s_ease-out]">
+                  Nuestra Identidad
+              </span>
+              
+              {/* Headline */}
+              <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight tracking-tight drop-shadow-2xl max-w-4xl animate-[fadeInUp_1s_ease-out_0.2s_both]">
+                  Comprometidos con tu sueño en la selva
+              </h1>
+              
+              {/* Subheadline */}
+              <p className="text-lg md:text-xl text-gray-100 mb-10 leading-relaxed font-normal max-w-2xl drop-shadow-lg animate-[fadeInUp_1s_ease-out_0.4s_both]">
+                  Construyendo el futuro de Tingo María con respeto absoluto a la naturaleza, transparencia y seguridad jurídica.
+              </p>
+              
+              {/* Buttons */}
+              <div className="flex flex-col sm:flex-row justify-center gap-4 animate-[fadeInUp_1s_ease-out_0.6s_both]">
+                <button className="px-8 py-4 bg-[#1b983a] hover:bg-[#15803d] text-white rounded-full font-bold text-base transition-all duration-300 shadow-xl hover:shadow-[#1b983a]/40 transform hover:scale-105 hover:-translate-y-1 active:scale-95">
+                    Nuestra Historia
+                </button>
+                <button className="px-8 py-4 bg-white/10 backdrop-blur-md text-white border border-white/20 rounded-full font-bold text-base hover:bg-white/20 transition-all duration-300 flex items-center justify-center gap-2 shadow-lg hover:shadow-xl transform hover:scale-105 hover:-translate-y-1 active:scale-95 group">
+                    <MessageCircle size={20} className="group-hover:rotate-12 transition-transform" /> Contactar Asesor
+                </button>
+              </div>
             </div>
           </div>
         </div>

@@ -11,6 +11,7 @@ import HomeCTA from './components/HomeCTA';
 import About from './components/About';
 import ProjectStatus from './components/ProjectStatus';
 import Financing from './components/Financing';
+import WhatsAppFab from './components/WhatsAppFab';
 import { PageView } from './types';
 
 export default function App() {
@@ -53,7 +54,8 @@ export default function App() {
 
         {/* VISTA: PROYECTOS (Catálogo de Terrenos) */}
         {currentView === 'projects' && (
-          <div className="animate-fade-in min-h-screen bg-white pt-24">
+          <div className="animate-fade-in min-h-screen bg-white pt-12
+          ">
              <FeaturedLots onCardClick={() => navigateTo('detail')} />
           </div>
         )}
@@ -81,7 +83,8 @@ export default function App() {
 
         {/* VISTA: CONTACTO */}
         {currentView === 'contact' && (
-          <div className="animate-fade-in pt-24">
+          <div className="animate-fade-in pt-12
+          ">
             <LeadForm />
           </div>
         )}
@@ -89,6 +92,9 @@ export default function App() {
 
       {/* El Footer siempre visible, maneja navegación */}
       <Footer onNavigate={(view) => navigateTo(view)} />
+
+      {/* Botón flotante de WhatsApp - Visible en todas las páginas */}
+      <WhatsAppFab />
     </div>
   );
 }

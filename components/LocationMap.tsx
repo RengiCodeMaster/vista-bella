@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { 
   Search, Plus, Minus, Crosshair, Home, Car, Plane, 
   MapPin, Calendar, Trees, Download, ArrowRight
@@ -10,43 +11,57 @@ const LocationMap: React.FC = () => {
       <main className="max-w-7xl mx-auto px-6 space-y-12">
         
         {/* PageHeading Component */}
-        <div className="flex flex-col gap-3 animate-fade-in-up">
-          <h1 className="text-4xl md:text-5xl font-black leading-tight tracking-tight text-[#101914]">
+        <motion.div 
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="flex flex-col gap-3"
+        >
+          <motion.h1 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2, duration: 0.6 }}
+            className="text-4xl md:text-5xl font-black leading-tight tracking-tight text-[#101914]"
+          >
             Ubicación Estratégica:<br/><span className="text-[#1f7a4d]">Cerca de Todo</span>
-          </h1>
-          <p className="text-lg text-[#578e73] max-w-2xl font-medium">
+          </motion.h1>
+          <motion.p 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3, duration: 0.6 }}
+            className="text-lg text-[#578e73] max-w-2xl font-medium"
+          >
             Conoce la conectividad y los servicios que rodean a Vista Bella en Tingo María. El balance perfecto entre naturaleza y ciudad.
-          </p>
-        </div>
+          </motion.p>
+        </motion.div>
 
         {/* Hero Section: Map and Key Stats */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 animate-fade-in-up delay-100">
+        <motion.div 
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.4, duration: 0.6 }}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-6"
+        >
           
           {/* Map Component (Hero) */}
           <div className="lg:col-span-8 h-[600px] relative">
-            <div 
-              className="w-full h-full rounded-xl overflow-hidden shadow-sm border border-gray-200 bg-gray-100 relative bg-cover bg-center"
-              style={{
-                backgroundImage: 'url("https://lh3.googleusercontent.com/aida-public/AB6AXuC297MxdD3eKbNhojP8Cjy7ev7osIbbrKcAhjTRpa5M5K65XtmwQqFCx_kGUYdtyzpk6JQjUZpGzmST1LhC0MLgW4SGcsaGw7YVK6sRqanwCdn0HxLAi3__gjx_dwbKa5BihEWgCsJTrR7jwecFhTyxxqcVDbVkX2WGVIv1pMAt8m-w0Ooec7JkfZnttuk58_WGrq5a_k3oVFpvc_FbgQ1Ch7Km4-nAvC6gdBvyYI4NCF1V1DUU10INSOtZIwVVDYi5c4P_-oRNLWKs")'
-              }}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              className="w-full h-full rounded-xl overflow-hidden shadow-sm border border-gray-200 bg-gray-100 relative"
             >
-              {/* Custom Map Overlays */}
-              <div className="absolute inset-0 bg-black/10"></div>
+              {/* Embedded Google Maps */}
+              <iframe 
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31545.0!2d-76.0105!3d-9.2905!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zOcKwMTcnMjUuOCJTIDc2wrAwMCczNy44Ilc!5e0!3m2!1ses!2spe!4v1708456201344!5m2!1ses!2spe"
+              width="100%" 
+              height="100%" 
+              style={{ border: 0 }} 
+              allowFullScreen 
+              loading="lazy" 
+              referrerPolicy="no-referrer-when-downgrade"
+              ></iframe>
               
-              {/* Search Bar Overlay */}
-              <div className="absolute top-6 left-6 right-6 md:right-auto md:w-96 z-10">
-                <div className="flex items-center bg-white rounded-xl shadow-xl p-1 border border-gray-100">
-                  <div className="p-3 text-[#1f7a4d]">
-                    <Search size={20} />
-                  </div>
-                  <input 
-                    className="w-full border-none focus:ring-0 bg-transparent text-sm font-medium outline-none placeholder:text-gray-400 text-gray-700" 
-                    placeholder="Buscar lugares cercanos" 
-                    type="text"
-                  />
-                </div>
-              </div>
-
               {/* Map Controls */}
               <div className="absolute bottom-6 right-6 flex flex-col gap-3 z-10">
                 <div className="bg-white rounded-xl shadow-xl flex flex-col border border-gray-100 overflow-hidden">
@@ -61,16 +76,7 @@ const LocationMap: React.FC = () => {
                   <Crosshair size={20} />
                 </button>
               </div>
-
-              {/* Project Marker Mockup */}
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center z-10">
-                <div className="bg-[#1f7a4d] text-white px-4 py-2 rounded-lg font-bold text-sm shadow-xl flex items-center gap-2 mb-2 animate-bounce">
-                  <Home size={16} fill="currentColor" />
-                  Vista Bella
-                </div>
-                <div className="w-4 h-4 bg-[#1f7a4d] border-4 border-white rounded-full shadow-lg"></div>
-              </div>
-            </div>
+            </motion.div>
           </div>
 
           {/* Stats & Quick Actions Column */}
@@ -122,19 +128,38 @@ const LocationMap: React.FC = () => {
               </div>
             </div>
           </div>
-        </div>
+        </motion.div>
 
         {/* SectionHeader Component */}
-        <div className="pt-8 border-t border-gray-200 animate-fade-in-up delay-200">
+        <motion.div 
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.6 }}
+          className="pt-8 border-t border-gray-200"
+        >
           <h2 className="text-3xl font-bold tracking-tight text-[#101914]">Puntos de Interés y Accesos</h2>
           <p className="text-[#578e73] font-medium mt-2">Explora los servicios y lugares emblemáticos a pocos minutos de tu futuro hogar.</p>
-        </div>
+        </motion.div>
 
         {/* Landmark Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 animate-fade-in-up delay-300">
+        <motion.div 
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ duration: 0.5 }}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+        >
           
           {/* Landmark 1: Schools */}
-          <div className="lg:col-span-2 bg-white rounded-xl border border-gray-200 overflow-hidden group shadow-sm hover:-translate-y-1 hover:shadow-lg transition-all duration-300">
+          <motion.div 
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ delay: 0.1, duration: 0.5 }}
+            whileHover={{ y: -8, transition: { duration: 0.2 } }}
+            className="lg:col-span-2 bg-white rounded-xl border border-gray-200 overflow-hidden group shadow-sm hover:shadow-lg transition-all duration-300"
+          >
             <div className="h-48 relative overflow-hidden">
               <img 
                 alt="Colegios" 
@@ -149,10 +174,17 @@ const LocationMap: React.FC = () => {
               <h4 className="text-lg font-bold text-[#101914]">Colegios de Prestigio</h4>
               <p className="text-sm text-gray-500 mt-1">Instituciones educativas a menos de 10 min, garantizando el futuro de tus hijos.</p>
             </div>
-          </div>
+          </motion.div>
 
           {/* Landmark 2: Markets */}
-          <div className="bg-white rounded-xl border border-gray-200 overflow-hidden group shadow-sm hover:-translate-y-1 hover:shadow-lg transition-all duration-300">
+          <motion.div 
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ delay: 0.2, duration: 0.5 }}
+            whileHover={{ y: -8, transition: { duration: 0.2 } }}
+            className="bg-white rounded-xl border border-gray-200 overflow-hidden group shadow-sm hover:shadow-lg transition-all duration-300"
+          >
             <div className="h-48 relative overflow-hidden">
               <img 
                 alt="Mercados" 
@@ -164,10 +196,17 @@ const LocationMap: React.FC = () => {
               <h4 className="text-lg font-bold text-[#101914]">Mercados Locales</h4>
               <p className="text-sm text-gray-500 mt-1">Productos frescos y orgánicos del Huallaga a tu alcance diario.</p>
             </div>
-          </div>
+          </motion.div>
 
           {/* Landmark 3: Roads */}
-          <div className="bg-white rounded-xl border border-gray-200 overflow-hidden group shadow-sm hover:-translate-y-1 hover:shadow-lg transition-all duration-300">
+          <motion.div 
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ delay: 0.3, duration: 0.5 }}
+            whileHover={{ y: -8, transition: { duration: 0.2 } }}
+            className="bg-white rounded-xl border border-gray-200 overflow-hidden group shadow-sm hover:shadow-lg transition-all duration-300"
+          >
             <div className="h-48 relative overflow-hidden">
               <img 
                 alt="Vías de Acceso" 
@@ -182,10 +221,17 @@ const LocationMap: React.FC = () => {
               <h4 className="text-lg font-bold text-[#101914]">Vías de Acceso</h4>
               <p className="text-sm text-gray-500 mt-1">Carreteras modernas que facilitan un viaje cómodo y rápido.</p>
             </div>
-          </div>
+          </motion.div>
 
           {/* Landmark 4: National Park */}
-          <div className="lg:col-span-2 bg-[#e9f1ed] rounded-xl p-8 flex flex-col justify-between shadow-sm hover:-translate-y-1 hover:shadow-lg transition-all duration-300">
+          <motion.div 
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ delay: 0.4, duration: 0.5 }}
+            whileHover={{ y: -8, transition: { duration: 0.2 } }}
+            className="lg:col-span-2 bg-[#e9f1ed] rounded-xl p-8 flex flex-col justify-between shadow-sm hover:shadow-lg transition-all duration-300"
+          >
             <div>
               <Trees className="text-4xl text-[#1f7a4d]" size={40} />
               <h4 className="text-2xl font-black mt-4 text-[#101914]">Parque Nacional Tingo María</h4>
@@ -199,10 +245,17 @@ const LocationMap: React.FC = () => {
               </div>
               <span className="text-xs font-bold text-[#1f7a4d] uppercase">Familias ya interesadas</span>
             </div>
-          </div>
+          </motion.div>
 
           {/* Landmark 5: Banks/Services */}
-          <div className="lg:col-span-2 bg-white rounded-xl border border-gray-200 flex items-center p-6 gap-6 shadow-sm hover:-translate-y-1 hover:shadow-lg transition-all duration-300">
+          <motion.div 
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ delay: 0.5, duration: 0.5 }}
+            whileHover={{ y: -8, transition: { duration: 0.2 } }}
+            className="lg:col-span-2 bg-white rounded-xl border border-gray-200 flex items-center p-6 gap-6 shadow-sm hover:shadow-lg transition-all duration-300"
+          >
             <div className="w-24 h-24 rounded-lg overflow-hidden shrink-0">
               <img 
                 alt="Servicios" 
@@ -219,8 +272,8 @@ const LocationMap: React.FC = () => {
                 <span className="w-6 h-6 bg-gray-100 rounded flex items-center justify-center text-[10px] font-bold text-gray-600">IB</span>
               </div>
             </div>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
 
         {/* Footer Contact Link */}
         <div className="flex flex-col items-center justify-center py-12 text-center gap-6 animate-fade-in-up delay-300">

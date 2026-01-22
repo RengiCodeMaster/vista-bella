@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { 
   SlidersHorizontal, Droplets, Zap, Ruler, MapPin, 
   ArrowRight, ChevronLeft, ChevronRight, Check, Map
@@ -49,19 +50,39 @@ const FeaturedLots: React.FC<FeaturedLotsProps> = ({ onCardClick }) => {
     <div className="bg-[#f8f8f7] text-[#0f1a19] min-h-screen pb-20 font-sans">
       <main className="max-w-7xl mx-auto px-6 py-12">
         {/* Page Heading */}
-        <div className="mb-12 animate-fade-in-up">
-          <h1 className="text-4xl md:text-5xl font-black text-[#0f1a19] leading-tight mb-4">
+        <motion.div 
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="mb-12"
+        >
+          <motion.h1 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2, duration: 0.6 }}
+            className="text-4xl md:text-5xl font-black text-[#0f1a19] leading-tight mb-4"
+          >
             Encuentra tu Lote en <span className="text-[#0e534e]">Vista Bella</span>
-          </h1>
-          <p className="text-[#53938f] text-lg max-w-2xl leading-relaxed">
+          </motion.h1>
+          <motion.p 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3, duration: 0.6 }}
+            className="text-[#53938f] text-lg max-w-2xl leading-relaxed"
+          >
             Explora terrenos exclusivos con título de propiedad en la mejor ubicación de Tingo María. Naturaleza y plusvalía en un solo lugar.
-          </p>
-        </div>
+          </motion.p>
+        </motion.div>
 
         <div className="flex flex-col lg:flex-row gap-12">
           
           {/* Sidebar Filters */}
-          <aside className="w-full lg:w-72 flex-shrink-0 animate-fade-in-left delay-100">
+          <motion.aside 
+            initial={{ opacity: 0, x: -30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.4, duration: 0.6 }}
+            className="w-full lg:w-72 flex-shrink-0"
+          >
             <div className="sticky top-32 space-y-8 bg-[#f0f0ee] p-6 rounded-xl border border-[#e8f2f1]">
               <div>
                 <h3 className="text-sm font-bold uppercase tracking-wider text-[#0e534e] mb-6 flex items-center gap-2">
@@ -131,16 +152,20 @@ const FeaturedLots: React.FC<FeaturedLotsProps> = ({ onCardClick }) => {
                   Limpiar Filtros
               </button>
             </div>
-          </aside>
+          </motion.aside>
 
           {/* Plot Grid */}
-          <section className="flex-1 animate-fade-in-up delay-200">
+          <section className="flex-1">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {lots.map((lot) => (
-                <article 
+              {lots.map((lot, idx) => (
+                <motion.article 
                   key={lot.id}
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.5 + idx * 0.1, duration: 0.5, type: "spring", stiffness: 100 }}
+                  whileHover={{ y: -8, scale: 1.02, transition: { duration: 0.2 } }}
                   onClick={onCardClick}
-                  className="bg-white rounded-xl overflow-hidden shadow-[0px_4px_12px_rgba(0,0,0,0.06)] hover:shadow-[0px_12px_24px_rgba(0,0,0,0.1)] hover:-translate-y-1 transition-all duration-300 cursor-pointer group"
+                  className="bg-white rounded-xl overflow-hidden shadow-[0px_4px_12px_rgba(0,0,0,0.06)] hover:shadow-[0px_12px_24px_rgba(0,0,0,0.1)] transition-all duration-300 cursor-pointer group"
                 >
                   <div className="relative h-56 w-full overflow-hidden">
                     <img 
@@ -178,7 +203,7 @@ const FeaturedLots: React.FC<FeaturedLotsProps> = ({ onCardClick }) => {
                         Detalles del Lote <ArrowRight size={18} />
                     </button>
                   </div>
-                </article>
+                </motion.article>
               ))}
             </div>
 
