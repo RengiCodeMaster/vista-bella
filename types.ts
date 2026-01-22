@@ -1,0 +1,1 @@
+export type PageView = 'home' | 'about' | 'projects' | 'project' | 'financing' | 'location' | 'contact' | 'detail';
